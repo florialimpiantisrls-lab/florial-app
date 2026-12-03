@@ -72,6 +72,7 @@ Deno.serve(async (req) => {
   ${r.indirizzo ? `<p style="margin:10px 0;"><b>Luogo:</b> ${esc(r.indirizzo)}${r.citta ? ", " + esc(r.citta) : ""}</p>` : ""}
   ${r.lavori ? `<p style="margin:10px 0;"><b>Lavori svolti:</b><br>${br(r.lavori)}</p>` : ""}
   ${r.descrizione ? `<p style="margin:10px 0;"><b>Dettaglio:</b><br>${br(r.descrizione)}</p>` : ""}
+  ${Array.isArray(r.materiale) && r.materiale.length ? `<p style="margin:10px 0;"><b>Materiale utilizzato:</b><br>${(r.materiale as Array<Record<string, unknown>>).map((m) => `${esc(m.quantita)} ${esc(m.unita)} · ${esc(m.descrizione)}`).join("<br>")}</p>` : ""}
   ${r.esito ? `<p style="margin:10px 0;"><b>Esito:</b> ${esc(r.esito)}</p>` : ""}
   ${r.note ? `<p style="margin:10px 0;"><b>Raccomandazioni / note:</b><br>${br(r.note)}</p>` : ""}
   <p style="margin:14px 0;">In allegato trova le foto dell'intervento${r.firma_cliente ? " e la scheda con la firma" : ""}.</p>

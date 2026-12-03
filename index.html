@@ -254,6 +254,7 @@ details.gd-reg{background:var(--ok-bg);border-color:transparent;} details.gd-reg
           <button class="qa-card" onclick="go('profilo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span class="t">Profilo</span><span class="s">Il mio codice</span></button>
           <button class="qa-card" onclick="openVgasHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg><span class="t">Verifica gas</span><span class="s">Scheda incendi e gas</span></button>
           <button class="qa-card" onclick="openProcedure()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span class="t">Procedure</span><span class="s">Istruzioni e video</span></button>
+          <button class="qa-card" id="qa-mag" style="display:none;" onclick="openMagazzino()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg><span class="t">Magazzino</span><span class="s">Giacenze e prelievi</span></button>
           <button class="qa-card" id="qa-tia" style="display:none;border-color:var(--teal);background:var(--s1);" onclick="openTia()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"></path><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"></path><path d="M5 17l.6 1.4L7 19l-1.4.6L5 21l-.6-1.4L3 19l1.4-.6z"></path></svg><span class="t">Florial TIA</span><span class="s">Chiedi all'assistente</span></button>
           <button class="qa-card" id="qa-contratti" style="display:none;" onclick="openContratti()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M9 13h6M9 17h6"></path></svg><span class="t">Contratti</span><span class="s">Manutenzione</span></button>
           <button class="qa-card" id="qa-fatture" style="display:none;" onclick="openFatture()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M8 7h8M8 11h8M8 15h5"></path></svg><span class="t">Fatture</span><span class="s">Fatture in Cloud</span></button>
@@ -739,7 +740,7 @@ details.gd-reg{background:var(--ok-bg);border-color:transparent;} details.gd-reg
       <div class="sect">
         <div class="sect-t">Riferimenti</div>
         <div class="fg2">
-          <div class="fg"><span class="lbl">Data</span><input class="in" type="date" id="r-data"></div>
+          <div class="fg"><span class="lbl">Data</span><input class="in" type="date" id="r-data" onchange="rapMatCarica()"></div>
           <div class="fg"><span class="lbl">N° rapporto</span><input class="in" id="r-num" readonly style="color:var(--teal-d);font-weight:600;"></div>
         </div>
         <div class="fg"><span class="lbl">Riferimento (PRV, contratto, guasto)</span><input class="in" id="r-ticket" placeholder="Es. PRV-034/2026"></div>
@@ -767,6 +768,7 @@ details.gd-reg{background:var(--ok-bg);border-color:transparent;} details.gd-reg
       </div>
       <div class="sect"><div class="sect-t">Descrizione</div><div class="fg"><textarea class="in" id="r-descr" placeholder="Cosa è stato trovato…"></textarea></div></div>
       <div class="sect"><div class="sect-t">Lavori eseguiti</div><div class="fg"><textarea class="in" id="r-lavori" placeholder="Cosa è stato fatto…"></textarea></div></div>
+      <div class="sect" id="r-mat-sect" style="display:none;"><div class="sect-t">Materiale dal magazzino</div><div id="r-mat"></div><button type="button" class="btn sec" onclick="rapMatPreleva()">Preleva materiale</button></div>
       <div class="sect">
         <div class="sect-t">Tempi</div>
         <div class="fg2">
@@ -891,6 +893,113 @@ details.gd-reg{background:var(--ok-bg);border-color:transparent;} details.gd-reg
   </section>
 
   <!-- PROFILO -->
+  <!-- ===== MAGAZZINO (03/12/2026) ===== -->
+  <section class="screen" id="s-mag">
+    <div class="topbar"><button class="topbar-back" onclick="back()" aria-label="Indietro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg></button><div class="topbar-title">Magazzino</div><button class="topbar-action" onclick="magMovNuovo('prelievo')">Preleva</button></div>
+    <div class="mag-tools">
+      <button class="mag-tool" onclick="magScan(magScanApri)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg>Scansiona</button>
+      <button class="mag-tool" onclick="magMovNuovo('reso')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"></path><path d="M4 9h11a5 5 0 0 1 0 10h-3"></path></svg>Rendi</button>
+      <button class="mag-tool mag-uff" onclick="magMovNuovo('carico')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 21h14"></path></svg>Carico</button>
+      <button class="mag-tool mag-uff" onclick="magArtNuovo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"></path></svg>Articolo</button>
+      <button class="mag-tool" onclick="magMovsApri()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"></path></svg>Movimenti</button>
+      <button class="mag-tool mag-uff" onclick="$('mag-imp-inp').click()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="M8 13h8M8 17h8"></path></svg>Importa Excel</button>
+      <button class="mag-tool mag-uff" onclick="magEtichette()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"></path><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>Etichette QR</button>
+      <input type="file" id="mag-imp-inp" accept=".xlsx,.xls,.csv" hidden onchange="magImporta(this)">
+    </div>
+    <div class="search"><input id="q-mag" placeholder="Cerca articolo, codice, scaffale…" oninput="magRender()"></div>
+    <div class="chips" id="mag-filtri" style="padding:10px 16px 0;">
+      <button type="button" class="chip on" data-f="tutti" onclick="magFiltro(this)">Tutti</button>
+      <button type="button" class="chip" data-f="sotto" onclick="magFiltro(this)">Sottoscorta</button>
+      <button type="button" class="chip" data-f="zero" onclick="magFiltro(this)">Esauriti</button>
+    </div>
+    <div class="s-lbl" id="mag-tot" style="padding:10px 16px 0;letter-spacing:.04em;"></div>
+    <div class="list" id="mag-list"></div>
+  </section>
+
+  <section class="screen" id="s-mag-art">
+    <div class="topbar"><button class="topbar-back" onclick="back()" aria-label="Indietro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg></button><div class="topbar-title" id="mag-art-title">Articolo</div><button class="topbar-action mag-uff" onclick="magArtModifica()">Modifica</button></div>
+    <div class="form" id="mag-art-body"></div>
+  </section>
+
+  <section class="screen" id="s-mag-artform">
+    <div class="topbar"><button class="topbar-back" onclick="back()" aria-label="Indietro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg></button><div class="topbar-title" id="mag-af-title">Nuovo articolo</div></div>
+    <div class="form">
+      <div class="sect">
+        <div class="fg"><span class="lbl">Descrizione *</span><input class="in" id="ma-desc" placeholder="Es. Interruttore magnetotermico 1P+N 16A"></div>
+        <div class="fg2">
+          <div class="fg"><span class="lbl">Codice (QR)</span><input class="in" id="ma-cod" placeholder="Automatico"></div>
+          <div class="fg"><span class="lbl">Unità</span><input class="in" id="ma-um" list="dl-mag-um" placeholder="pz"><datalist id="dl-mag-um"><option value="pz"><option value="m"><option value="conf"><option value="rotolo"><option value="kg"></datalist></div>
+        </div>
+        <div class="fg2">
+          <div class="fg"><span class="lbl">Categoria</span><input class="in" id="ma-cat" list="dl-mag-cat"><datalist id="dl-mag-cat"></datalist></div>
+          <div class="fg"><span class="lbl">Ubicazione</span><input class="in" id="ma-ubi" placeholder="Es. Scaffale A2"></div>
+        </div>
+        <div class="fg2">
+          <div class="fg"><span class="lbl">Marca</span><input class="in" id="ma-marca"></div>
+          <div class="fg"><span class="lbl">Cod. fornitore</span><input class="in" id="ma-codf"></div>
+        </div>
+        <div class="fg2">
+          <div class="fg"><span class="lbl">Scorta minima</span><input class="in" id="ma-min" type="number" min="0" step="any"></div>
+          <div class="fg mag-uff"><span class="lbl">Costo unitario €</span><input class="in" id="ma-prezzo" type="number" min="0" step="0.01"></div>
+        </div>
+        <div class="fg" id="ma-giac-fg"><span class="lbl">Quantità già in magazzino</span><input class="in" id="ma-giac" type="number" min="0" step="any" placeholder="0"></div>
+        <div class="fg"><span class="lbl">Note</span><textarea class="in" id="ma-note"></textarea></div>
+      </div>
+    </div>
+    <div class="actionbar">
+      <button class="btn" onclick="magArtSalva()">Salva</button>
+      <button class="btn danger" id="ma-del" style="display:none;flex:0 0 52px;" onclick="magArtElimina()" aria-label="Elimina"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg></button>
+    </div>
+  </section>
+
+  <section class="screen" id="s-mag-mov">
+    <div class="topbar"><button class="topbar-back" onclick="back()" aria-label="Indietro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg></button><div class="topbar-title" id="mm-title">Prelievo</div></div>
+    <div class="form">
+      <div class="sect">
+        <div class="sect-t">Cosa stai facendo</div>
+        <div class="chips" id="mm-tipi"></div>
+      </div>
+      <div class="sect" id="mm-comm-sect">
+        <div class="fg"><span class="lbl" id="mm-comm-lbl">Commessa / cantiere *</span><input class="in" id="mm-comm" list="dl-mag-comm" placeholder="Es. PRV-057/2026 o nome del cliente"><datalist id="dl-mag-comm"></datalist></div>
+      </div>
+      <div class="sect" id="mm-doc-sect" style="display:none;">
+        <div class="fg"><span class="lbl">DDT / fattura fornitore</span><input class="in" id="mm-doc" placeholder="Es. DDT 1234 Marini Pandolfi"></div>
+      </div>
+      <div class="sect">
+        <div class="sect-t">Materiale</div>
+        <div id="mm-righe" class="mm-righe"></div>
+        <div class="mm-add">
+          <input class="in" id="mm-cerca" list="dl-mag-art" placeholder="Cerca articolo da aggiungere…" onchange="magMovAggiungiDaCerca()">
+          <datalist id="dl-mag-art"></datalist>
+          <button type="button" class="btn sec" style="flex:0 0 auto;width:auto;padding:0 16px;" onclick="magScan(magMovAggiungiCodice)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"></path><rect x="7" y="7" width="10" height="10" rx="1"></rect></svg>QR</button>
+        </div>
+      </div>
+      <div class="sect"><div class="fg"><span class="lbl">Note</span><textarea class="in" id="mm-note" style="min-height:60px;"></textarea></div></div>
+    </div>
+    <div class="actionbar"><button class="btn" id="mm-ok" onclick="magMovConferma()">Conferma</button></div>
+  </section>
+
+  <section class="screen" id="s-mag-movs">
+    <div class="topbar"><button class="topbar-back" onclick="back()" aria-label="Indietro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 6 9 12 15 18"></polyline></svg></button><div class="topbar-title">Movimenti</div></div>
+    <div class="search"><input id="q-movs" placeholder="Commessa, tecnico, articolo…" oninput="magMovsRender()"></div>
+    <div class="chips" id="movs-filtri" style="padding:10px 16px 0;">
+      <button type="button" class="chip on" data-t="" onclick="magMovsFiltro(this)">Tutti</button>
+      <button type="button" class="chip" data-t="prelievo" onclick="magMovsFiltro(this)">Prelievi</button>
+      <button type="button" class="chip" data-t="reso" onclick="magMovsFiltro(this)">Resi</button>
+      <button type="button" class="chip" data-t="carico" onclick="magMovsFiltro(this)">Carichi</button>
+      <button type="button" class="chip" data-t="rettifica" onclick="magMovsFiltro(this)">Rettifiche</button>
+    </div>
+    <div id="movs-sum" class="mag-sum"></div>
+    <div class="list" id="movs-list"></div>
+  </section>
+
+  <div class="mag-scan" id="mag-scan">
+    <video id="mag-scan-v" playsinline muted></video>
+    <div class="mag-scan-box"></div>
+    <div class="mag-scan-t" id="mag-scan-t">Inquadra il QR dell'etichetta</div>
+    <button class="btn sec mag-scan-x" onclick="magScanChiudi()">Annulla</button>
+  </div>
+
   <section class="screen" id="s-profilo">
     <div class="topbar"><div class="topbar-title">Profilo</div></div>
     <div class="profilo">
@@ -941,7 +1050,7 @@ details.gd-reg{background:var(--ok-bg);border-color:transparent;} details.gd-reg
 // ===== CONFIG (progetto di PROVA) =====
 const SB_URL = 'https://pubwwimufjqftikqyjpj.supabase.co';
 const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB1Ynd3aW11ZmpxZnRpa3F5anBqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE2MzIwOTcsImV4cCI6MjEwNzIwODA5N30.sDCZYxg_jZ685qcEYen-7Xdm_SpYI8kgTpCstIdHlzE';
-const APP_VERSION = '2026.10.28-3';
+const APP_VERSION = '2026.12.03-1';
 const DOMINIO = 'interno.florial.it';
 const sb = window.supabase.createClient(SB_URL, SB_KEY, { auth:{ persistSession:true, autoRefreshToken:true, storageKey:'florial_auth' } });
 
@@ -1020,6 +1129,7 @@ async function entra(){
   if(utente.ruolo==='admin'){ $('adm-squadra').style.display=''; $('adm-codice').style.display=''; caricaSquadra(); aggiornaStatoCodice(); } else { $('adm-squadra').style.display='none'; $('adm-codice').style.display='none'; }
   initCnv();
   go('home');
+  magInit();
   try{ if(window.avviaGuida) avviaGuida(); }catch(e){}
   await Promise.all([ caricaClienti(), caricaStats(), caricaRecenti() ]);
 }
@@ -1626,6 +1736,7 @@ function rapNew(){
   $('r-num').value='…/'+yr;
   sb.rpc('prossimo_numero',{seq_id:'rapporti_'+yr}).then(({data})=>{ if(data!=null) $('r-num').value = String(data).padStart(3,'0')+'/'+yr; });
   show('s-rap-form'); requestAnimationFrame(sizeFirme);
+  rapMat={ salvato:[], candidati:[] }; rapMatCarica();
 }
 function resetRap(){
   ['r-ticket','r-rag','r-ref','r-tel','r-ind','r-cit','r-descr','r-lavori','r-ore','r-km','r-note'].forEach(i=>$(i).value='');
@@ -1650,6 +1761,7 @@ async function apriRap(id){
   foto = Array.isArray(r.foto)? r.foto : []; renderFoto();
   { const sc=$('r-scan-btn'); if(sc){ if(r.scansione_url){ sc.href=r.scansione_url; sc.style.display='flex'; } else { sc.style.display='none'; } } }
   if($('r-invia'))$('r-invia').style.display='';
+  rapMat={ salvato:[], candidati:[] }; rapMatCarica(Array.isArray(r.materiale)? r.materiale : []);
   show('s-rap-form'); requestAnimationFrame(()=>{ sizeFirme(); loadFirma('c-tec','hh-tec',r.firma_tecnico); loadFirma('c-cli','hh-cli',r.firma_cliente); });
 }
 async function salvaRap(){
@@ -1671,9 +1783,11 @@ async function salvaRap(){
     esito:esito?esito.textContent:null, note:$('r-note').value||null, foto,
     firma_tecnico:getFirma('c-tec'), firma_cliente:getFirma('c-cli'),
     tecnico_nome:[utente.nome,utente.cognome].filter(Boolean).join(' '), updated_at:new Date().toISOString() };
+  if(magOk) row.materiale=rapMatPerSalvare();
   const res = editRap ? await sb.from('rapporti').update(row).eq('id',editRap).select('id').single() : await sb.from('rapporti').insert(row).select('id').single();
   if(res.error){ hideLoader(); toast('Errore: '+res.error.message); return; }
   if(res.data && res.data.id) editRap=res.data.id;
+  if(magOk) await rapMatAggancia(editRap);
   await autoCliente(rag,$('r-ref').value,$('r-tel').value,'',$('r-ind').value,$('r-cit').value);
   await Promise.all([caricaStats(),caricaRecenti()]); hideLoader();
   $('rap-title').textContent='Rapporto N° '+(numero||''); if($('r-del'))$('r-del').style.display=(utente.ruolo==='admin')?'flex':'none';
@@ -2971,6 +3085,496 @@ window.addEventListener('load', async ()=>{
     if(showIt)setTimeout(window.fgStart,500);
   }catch(e){}};
 })();
+</script>
+<!-- ===== MAGAZZINO (03/12/2026): articoli, giacenze, prelievi con QR, carichi, import Excel, etichette, materiale nel rapporto ===== -->
+<style>
+.mag-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px 16px 0;}
+.mag-tool{background:var(--s0);border:1px solid var(--bd);border-radius:10px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.2;}
+.mag-tool svg{width:22px;height:22px;color:var(--teal-d);}
+.mag-q{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px;padding:3px 10px;}
+.mag-big{display:flex;align-items:baseline;gap:8px;}
+.mag-big .n{font-family:'IBM Plex Mono',monospace;font-size:40px;font-weight:600;color:var(--teal-d);line-height:1;}
+.mag-big .u{font-size:15px;color:var(--muted);font-weight:600;}
+.mag-kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;}
+.mag-kv dt{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px;}
+.mag-kv dd{font-weight:600;word-break:break-word;}
+.mag-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.mm-righe{display:flex;flex-direction:column;gap:8px;}
+.mm-riga{background:var(--s0);border:1px solid var(--bd);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;}
+.mm-riga .bd{flex:1;min-width:0;}
+.mm-riga .ti{font-size:14px;font-weight:600;line-height:1.3;}
+.mm-riga .su{font-size:12px;color:var(--muted);}
+.mm-qty{display:flex;align-items:center;gap:4px;flex-shrink:0;}
+.mm-qty button{width:36px;height:36px;border-radius:8px;border:1px solid var(--bd-d);background:var(--s1);color:var(--teal-d);font-size:20px;font-weight:700;line-height:1;}
+.mm-qty input{width:58px;height:36px;border:1px solid var(--bd-d);border-radius:8px;text-align:center;font-size:16px;font-family:'IBM Plex Mono',monospace;}
+.mm-x{background:none;border:none;color:var(--err);font-size:20px;width:28px;flex-shrink:0;}
+.mm-add{display:flex;gap:8px;}
+.mm-add .in{border:1px solid var(--bd-d);border-radius:8px;min-height:48px;padding:0 12px;background:var(--s0);color:var(--ink);font-size:15px;flex:1;min-width:0;}
+.mag-sum{padding:10px 16px 0;font-size:13px;color:var(--muted);}
+.mag-sum b{color:var(--ink);}
+.mag-scan{position:fixed;inset:0;z-index:9500;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;}
+.mag-scan.on{display:flex;}
+.mag-scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.mag-scan-box{position:relative;width:64vw;max-width:280px;aspect-ratio:1;border:3px solid #ffd23f;border-radius:18px;box-shadow:0 0 0 9999px rgba(0,0,0,.45);}
+.mag-scan-t{position:relative;color:#fff;font-weight:600;margin-top:18px;text-align:center;padding:0 20px;}
+.mag-scan-x{position:absolute;left:16px;right:16px;bottom:calc(20px + var(--safe-bot));width:auto;}
+.rm-riga{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--s2);font-size:14px;}
+.rm-riga input{width:22px;height:22px;accent-color:var(--teal-d);flex-shrink:0;}
+.rm-riga .q{font-family:'IBM Plex Mono',monospace;font-weight:600;color:var(--teal-d);flex-shrink:0;}
+.rm-riga .d{flex:1;min-width:0;}
+.rm-hint{font-size:12.5px;color:var(--muted);}
+</style>
+<script>
+// ---------- stato ----------
+let magOk=false;            // true se le tabelle del magazzino esistono (script SQL eseguito)
+let magArt=[];              // articoli con giacenza
+let magCur=null;            // articolo aperto
+let magFil='tutti';
+let magMov={ tipo:'prelievo', righe:[], ritorno:null };
+let magMovsTipo='';
+let magMovsDati=[];
+let rapMat={ salvato:[], candidati:[] };  // materiale del rapporto aperto
+
+const MAG_TIPI={ prelievo:'Prelievo', reso:'Reso', carico:'Carico', rettifica:'Rettifica' };
+function magUff(){ return utente && (utente.ruolo==='admin' || utente.ruolo==='ufficio'); }
+function magAdmin(){ return utente && utente.ruolo==='admin'; }
+function magNum(n){ const v=Number(n)||0; return (Math.round(v*100)/100).toLocaleString('it-IT'); }
+function magQ(a){ return magNum(a.giacenza)+' '+(a.unita||'pz'); }
+function magStato(a){ const g=Number(a.giacenza)||0, m=Number(a.scorta_min)||0; if(g<=0) return 'b-er'; if(m>0 && g<=m) return 'b-wa'; return 'b-ok'; }
+function magLink(cod){ return location.origin+location.pathname+'#mag='+encodeURIComponent(cod); }
+function magCodDaTesto(t){ t=String(t||'').trim(); const m=/[#&?]mag=([^&]+)/.exec(t); return m? decodeURIComponent(m[1]) : t; }
+function magTrova(cod){ cod=String(cod||'').trim().toLowerCase(); return magArt.find(a=>(a.codice||'').toLowerCase()===cod) || magArt.find(a=>(a.codice_fornitore||'').toLowerCase()===cod) || null; }
+function magCaricaScript(src){ return new Promise((ok,ko)=>{ if(document.querySelector('script[src="'+src+'"]')) return ok(); const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=()=>ko(new Error('Libreria non raggiungibile')); document.head.appendChild(s); }); }
+
+// ---------- avvio (chiamato da entra) ----------
+async function magInit(){
+  const qa=$('qa-mag');
+  try{ const r=await sb.from('magazzino_giacenze').select('id',{count:'exact',head:true}); magOk=!r.error; }catch(e){ magOk=false; }
+  if(qa) qa.style.display = magOk? '' : 'none';
+  document.querySelectorAll('.mag-uff').forEach(el=>el.style.display = magUff()? '' : 'none');
+  if(magOk && /^#mag=/.test(location.hash)){ const cod=magCodDaTesto(location.hash); history.replaceState(null,'',location.pathname); await magCarica(); const a=magTrova(cod); if(a) magArtApri(a.id); else { openMagazzino(); toast('Articolo '+cod+' non trovato'); } }
+}
+window.addEventListener('hashchange', async ()=>{ if(!utente || !magOk || !/^#mag=/.test(location.hash)) return; const cod=magCodDaTesto(location.hash); history.replaceState(null,'',location.pathname); await magCarica(); const a=magTrova(cod); if(a) magArtApri(a.id); });
+
+async function magCarica(){
+  const { data, error } = await sb.from('magazzino_giacenze').select('*').eq('attivo',true).order('descrizione').limit(5000);
+  if(error){ toast('Errore magazzino: '+error.message); return false; }
+  magArt=data||[];
+  $('dl-mag-art').innerHTML=magArt.map(a=>`<option value="${esc(a.descrizione)} · ${esc(a.codice)}">`).join('');
+  $('dl-mag-cat').innerHTML=[...new Set(magArt.map(a=>a.categoria).filter(Boolean))].sort().map(c=>`<option value="${esc(c)}">`).join('');
+  return true;
+}
+
+// ---------- lista ----------
+async function openMagazzino(){
+  show('s-mag'); $('mag-list').innerHTML=spinBox();
+  document.querySelectorAll('.mag-uff').forEach(el=>el.style.display = magUff()? '' : 'none');
+  if(await magCarica()) magRender(); else $('mag-list').innerHTML=emptyBox('Errore di caricamento');
+}
+function magFiltro(el){ document.querySelectorAll('#mag-filtri .chip').forEach(c=>c.classList.remove('on')); el.classList.add('on'); magFil=el.dataset.f; magRender(); }
+function magFiltrati(){
+  const q=($('q-mag').value||'').trim().toLowerCase();
+  return magArt.filter(a=>{
+    if(magFil==='sotto' && magStato(a)!=='b-wa' && magStato(a)!=='b-er') return false;
+    if(magFil==='zero' && (Number(a.giacenza)||0)>0) return false;
+    if(!q) return true;
+    return [a.descrizione,a.codice,a.categoria,a.ubicazione,a.marca,a.codice_fornitore].some(v=>(v||'').toLowerCase().includes(q));
+  });
+}
+function magRender(){
+  const el=$('mag-list'); const lista=magFiltrati();
+  const sotto=magArt.filter(a=>magStato(a)!=='b-ok').length;
+  let tot=lista.length+' articoli'+(sotto? ' · '+sotto+' da riordinare' : '');
+  if(magUff()){ const val=lista.reduce((s,a)=>s+Math.max(0,Number(a.giacenza)||0)*(Number(a.prezzo)||0),0); if(val>0) tot+=' · valore '+euro(val); }
+  $('mag-tot').textContent=tot;
+  if(!magArt.length){ el.innerHTML=emptyBox(magUff()? 'Magazzino vuoto: aggiungi un articolo o importa il file Excel' : 'Magazzino vuoto'); return; }
+  if(!lista.length){ el.innerHTML=emptyBox('Nessun articolo trovato'); return; }
+  el.innerHTML=lista.slice(0,400).map(a=>`<button class="item" onclick="magArtApri('${a.id}')"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"></path><path d="m3 8 9 5 9-5M12 13v8"></path></svg></span><span class="bd"><span class="ti">${esc(a.descrizione)}</span><span class="su">${esc(a.codice)}${a.ubicazione?' · '+esc(a.ubicazione):''}${a.categoria?' · '+esc(a.categoria):''}</span></span><span class="badge mag-q ${magStato(a)}">${esc(magQ(a))}</span></button>`).join('')
+    + (lista.length>400? `<div class="rm-hint" style="text-align:center;padding:8px;">Mostrati 400 su ${lista.length}: affina la ricerca</div>` : '');
+}
+
+// ---------- scheda articolo ----------
+async function magArtApri(id, opt){
+  if(!magArt.length) await magCarica();
+  magCur=magArt.find(a=>a.id===id); if(!magCur){ toast('Articolo non trovato'); return; }
+  const a=magCur;
+  $('mag-art-title').textContent=a.codice;
+  document.querySelectorAll('#s-mag-art .mag-uff').forEach(el=>el.style.display = magUff()? '' : 'none');
+  const kv=[['Ubicazione',a.ubicazione],['Categoria',a.categoria],['Marca',a.marca],['Cod. fornitore',a.codice_fornitore],['Scorta minima',a.scorta_min? magNum(a.scorta_min)+' '+(a.unita||'pz') : null],
+    magUff()? ['Costo unitario', a.prezzo!=null? euro(a.prezzo) : null] : null, ['Note',a.note]].filter(x=>x&&x[1]!=null&&x[1]!=='');
+  $('mag-art-body').innerHTML=`
+    <div class="sect"><div style="font-size:17px;font-weight:700;line-height:1.35;">${esc(a.descrizione)}</div>
+      <div class="mag-big"><span class="n">${esc(magNum(a.giacenza))}</span><span class="u">${esc(a.unita||'pz')} in magazzino</span><span class="badge ${magStato(a)}" style="margin-left:auto;">${magStato(a)==='b-ok'?'Disponibile':magStato(a)==='b-wa'?'Da riordinare':'Esaurito'}</span></div></div>
+    <div class="mag-acts">
+      <button class="btn" onclick="magMovNuovo('prelievo','${a.id}')">Preleva</button>
+      <button class="btn sec" onclick="magMovNuovo('reso','${a.id}')">Rendi</button>
+      ${magUff()? `<button class="btn sec" onclick="magMovNuovo('carico','${a.id}')">Carica</button>` : ''}
+      ${magAdmin()? `<button class="btn sec" onclick="magMovNuovo('rettifica','${a.id}')">Rettifica</button>` : ''}
+    </div>
+    ${kv.length? `<dl class="mag-kv">${kv.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : ''}
+    <div class="sect"><div class="sect-t">Ultimi movimenti</div><div id="mag-art-movs" class="list" style="padding:0;">${spinBox()}</div></div>`;
+  show('s-mag-art', opt);
+  const { data, error } = await sb.from('magazzino_movimenti').select('*').eq('articolo_id',a.id).order('data',{ascending:false}).order('created_at',{ascending:false}).limit(40);
+  const el=$('mag-art-movs'); if(!el) return;
+  if(error){ el.innerHTML=emptyBox('Errore di caricamento'); return; }
+  el.innerHTML = (data&&data.length)? data.map(m=>magMovItem(m,a)).join('') : emptyBox('Nessun movimento');
+}
+function magMovSegno(m){ return m.tipo==='prelievo'? -Math.abs(m.quantita) : Number(m.quantita); }
+function magMovItem(m,a){
+  a=a||magArt.find(x=>x.id===m.articolo_id)||{};
+  const s=magMovSegno(m);
+  const chi=[m.tecnico_nome, m.commessa, m.documento].filter(Boolean).map(esc).join(' · ');
+  return `<div class="item"><span class="bd"><span class="ti">${esc(MAG_TIPI[m.tipo]||m.tipo)} · ${esc(a.descrizione||'')}</span><span class="su">${dataIt(m.data)}${chi?' · '+chi:''}${m.rapporto_id?' · nel rapporto':''}</span></span><span class="badge mag-q ${s<0?'b-wa':'b-ok'}">${s>0?'+':''}${esc(magNum(s))} ${esc(a.unita||'')}</span></div>`;
+}
+
+// ---------- nuovo / modifica articolo ----------
+function magProssimoCodice(){
+  const n=magArt.concat(magArtTutti||[]).map(a=>/^MAG-(\d+)$/i.exec(a.codice||'')).filter(Boolean).map(m=>+m[1]);
+  return 'MAG-'+String((n.length?Math.max(...n):0)+1).padStart(4,'0');
+}
+let magArtTutti=null, magArtEdit=null;
+function magArtNuovo(){
+  magArtEdit=null; $('mag-af-title').textContent='Nuovo articolo'; $('ma-del').style.display='none'; $('ma-giac-fg').style.display='';
+  ['ma-desc','ma-cod','ma-cat','ma-ubi','ma-marca','ma-codf','ma-min','ma-prezzo','ma-giac','ma-note'].forEach(i=>$(i).value='');
+  $('ma-um').value='pz'; $('ma-cod').placeholder=magProssimoCodice();
+  document.querySelectorAll('#s-mag-artform .mag-uff').forEach(el=>el.style.display = magUff()? '' : 'none');
+  show('s-mag-artform');
+}
+function magArtModifica(){
+  const a=magCur; if(!a) return; magArtEdit=a.id;
+  $('mag-af-title').textContent='Modifica '+a.codice; $('ma-del').style.display=magAdmin()?'flex':'none'; $('ma-giac-fg').style.display='none';
+  $('ma-desc').value=a.descrizione||''; $('ma-cod').value=a.codice||''; $('ma-um').value=a.unita||'pz'; $('ma-cat').value=a.categoria||'';
+  $('ma-ubi').value=a.ubicazione||''; $('ma-marca').value=a.marca||''; $('ma-codf').value=a.codice_fornitore||'';
+  $('ma-min').value=a.scorta_min||''; $('ma-prezzo').value=a.prezzo!=null?a.prezzo:''; $('ma-note').value=a.note||'';
+  document.querySelectorAll('#s-mag-artform .mag-uff').forEach(el=>el.style.display = magUff()? '' : 'none');
+  show('s-mag-artform');
+}
+async function magArtSalva(){
+  const desc=$('ma-desc').value.trim(); if(!desc){ toast('Scrivi la descrizione'); return; }
+  const codice=($('ma-cod').value.trim()||magProssimoCodice()).toUpperCase();
+  const row={ descrizione:desc, codice, unita:$('ma-um').value.trim()||'pz', categoria:$('ma-cat').value.trim()||null, ubicazione:$('ma-ubi').value.trim()||null,
+    marca:$('ma-marca').value.trim()||null, codice_fornitore:$('ma-codf').value.trim()||null, scorta_min:parseFloat($('ma-min').value)||0,
+    note:$('ma-note').value.trim()||null, updated_at:new Date().toISOString() };
+  const pz=$('ma-prezzo').value; if(pz!=='') row.prezzo=parseFloat(String(pz).replace(',','.'));
+  showLoader('Salvataggio…');
+  const res = magArtEdit ? await sb.from('magazzino_articoli').update(row).eq('id',magArtEdit).select('id').single()
+                         : await sb.from('magazzino_articoli').insert(row).select('id').single();
+  if(res.error){ hideLoader(); toast(/duplicate|unique/i.test(res.error.message)? 'Codice '+codice+' già usato' : 'Errore: '+res.error.message); return; }
+  const giac=parseFloat($('ma-giac').value)||0;
+  if(!magArtEdit && giac>0){
+    const r2=await sb.from('magazzino_movimenti').insert({ articolo_id:res.data.id, tipo:'carico', quantita:giac, tecnico_nome:modChi(), note:'Giacenza iniziale' });
+    if(r2.error) toast('Articolo salvato, ma giacenza non caricata: '+r2.error.message);
+  }
+  await magCarica(); hideLoader();
+  navStack=navStack.filter(x=>x!=='s-mag-art'&&x!=='s-mag-artform');
+  toast('Articolo salvato'); magArtApri(res.data.id, {noPush:true});
+}
+async function magArtElimina(){
+  const a=magCur; if(!a||!magAdmin()) return;
+  const { count } = await sb.from('magazzino_movimenti').select('id',{count:'exact',head:true}).eq('articolo_id',a.id);
+  if(count>0){
+    if(!confirm('«'+a.descrizione+'» ha '+count+' movimenti.\nLo tolgo dall\'elenco (i movimenti restano nello storico)?')) return;
+    showLoader(); const { error } = await sb.from('magazzino_articoli').update({ attivo:false, updated_at:new Date().toISOString() }).eq('id',a.id); hideLoader();
+    if(error){ toast('Errore: '+error.message); return; }
+  } else {
+    if(!confirm('Eliminare «'+a.descrizione+'»?')) return;
+    showLoader(); const { error } = await sb.from('magazzino_articoli').delete().eq('id',a.id); hideLoader();
+    if(error){ toast('Errore: '+error.message); return; }
+  }
+  toast('Articolo tolto'); navStack=[]; await openMagazzino();
+}
+
+// ---------- prelievo / reso / carico / rettifica ----------
+async function magMovCommesse(){
+  const opz=new Set();
+  try{ const { data } = await sb.from('commesse_hub').select('codice,nome,cliente').limit(500);
+    (data||[]).forEach(c=>{ const v=[c.codice,c.cliente||c.nome].filter(Boolean).join(' — '); if(v) opz.add(v); }); }catch(e){}
+  (clienti||[]).forEach(c=>{ if(c.ragione_sociale) opz.add(c.ragione_sociale); });
+  $('dl-mag-comm').innerHTML=[...opz].map(v=>`<option value="${esc(v)}">`).join('');
+}
+async function magMovNuovo(tipo, artId, opt){
+  if(!magArt.length) await magCarica();
+  const consentiti=['prelievo','reso'].concat(magUff()?['carico']:[]).concat(magAdmin()?['rettifica']:[]);
+  if(!consentiti.includes(tipo)) tipo='prelievo';
+  magMov={ tipo, righe:[], ritorno:(opt&&opt.ritorno)||null };
+  $('mm-tipi').innerHTML=consentiti.map(t=>`<button type="button" class="chip${t===tipo?' on':''}" data-t="${t}" onclick="magMovTipo('${t}')">${MAG_TIPI[t]}</button>`).join('');
+  $('mm-comm').value=(opt&&opt.commessa)||''; $('mm-doc').value=''; $('mm-note').value=''; $('mm-cerca').value='';
+  if(artId){ const a=magArt.find(x=>x.id===artId); if(a) magMov.righe.push({ a, q:1 }); }
+  magMovTipo(tipo); magMovCommesse();
+  show('s-mag-mov');
+}
+function magMovTipo(t){
+  magMov.tipo=t;
+  document.querySelectorAll('#mm-tipi .chip').forEach(c=>c.classList.toggle('on',c.dataset.t===t));
+  $('mm-title').textContent=MAG_TIPI[t];
+  $('mm-comm-sect').style.display = (t==='prelievo'||t==='reso')? '' : 'none';
+  $('mm-comm-lbl').textContent = t==='prelievo'? 'Commessa / cantiere *' : 'Da quale commessa / cantiere';
+  $('mm-doc-sect').style.display = t==='carico'? '' : 'none';
+  $('mm-ok').textContent = 'Conferma '+MAG_TIPI[t].toLowerCase();
+  magMovRighe();
+}
+function magMovRighe(){
+  const el=$('mm-righe');
+  if(!magMov.righe.length){ el.innerHTML='<div class="rm-hint">Aggiungi gli articoli cercandoli qui sotto o scansionando il QR dell\'etichetta.</div>'; return; }
+  const rett=magMov.tipo==='rettifica';
+  el.innerHTML=magMov.righe.map((r,i)=>`<div class="mm-riga"><div class="bd"><div class="ti">${esc(r.a.descrizione)}</div><div class="su">${esc(r.a.codice)} · in magazzino ${esc(magQ(r.a))}${r.a.ubicazione?' · '+esc(r.a.ubicazione):''}</div></div>
+    <div class="mm-qty"><button type="button" onclick="magMovQ(${i},-1)" aria-label="Meno">−</button><input inputmode="decimal" value="${r.q}" onchange="magMovQset(${i},this.value)" aria-label="Quantità"><button type="button" onclick="magMovQ(${i},1)" aria-label="Più">+</button></div>
+    <button type="button" class="mm-x" onclick="magMovTogli(${i})" aria-label="Togli">✕</button></div>`).join('')
+    + (rett? '<div class="rm-hint">Rettifica: metti la differenza da correggere (negativa se in magazzino ce n\'è meno).</div>' : '');
+}
+function magMovQ(i,d){ const r=magMov.righe[i]; let q=(Number(r.q)||0)+d; if(magMov.tipo!=='rettifica' && q<1) q=1; r.q=q; magMovRighe(); }
+function magMovQset(i,v){ magMov.righe[i].q=parseFloat(String(v).replace(',','.'))||0; magMovRighe(); }
+function magMovTogli(i){ magMov.righe.splice(i,1); magMovRighe(); }
+function magMovAggiungi(a){
+  if(!a){ toast('Articolo non trovato'); return; }
+  const r=magMov.righe.find(x=>x.a.id===a.id); if(r) r.q=(Number(r.q)||0)+1; else magMov.righe.push({ a, q:1 });
+  magMovRighe();
+}
+function magMovAggiungiDaCerca(){
+  const v=$('mm-cerca').value.trim(); if(!v) return;
+  const cod=v.includes(' · ')? v.split(' · ').pop() : v;
+  const a=magTrova(cod) || magArt.find(x=>(x.descrizione||'').toLowerCase()===v.toLowerCase());
+  if(a){ magMovAggiungi(a); $('mm-cerca').value=''; }
+}
+function magMovAggiungiCodice(testo){ const a=magTrova(magCodDaTesto(testo)); if(a){ magMovAggiungi(a); toast('Aggiunto: '+a.descrizione); } else toast('QR non riconosciuto: '+magCodDaTesto(testo)); }
+async function magMovConferma(){
+  const t=magMov.tipo;
+  const righe=magMov.righe.filter(r=>Number(r.q)!==0);
+  if(!righe.length){ toast('Aggiungi almeno un articolo'); return; }
+  if(t!=='rettifica' && righe.some(r=>!(Number(r.q)>0))){ toast('Le quantità devono essere maggiori di zero'); return; }
+  const comm=$('mm-comm').value.trim();
+  if(t==='prelievo' && !comm){ toast('Scrivi la commessa o il cantiere'); $('mm-comm').focus(); return; }
+  if(t==='prelievo'){ const poco=righe.filter(r=>Number(r.q)>(Number(r.a.giacenza)||0)); if(poco.length && !confirm('In magazzino risulta meno di quanto prelevi per:\n'+poco.map(r=>'• '+r.a.descrizione).join('\n')+'\n\nConfermi lo stesso?')) return; }
+  const nome=modChi(), cliente=comm.includes(' — ')? comm.split(' — ').slice(1).join(' — ') : null;
+  const rows=righe.map(r=>({ articolo_id:r.a.id, tipo:t, quantita:Number(r.q), commessa:(t==='prelievo'||t==='reso')? (comm||null) : null, cliente,
+    tecnico_nome:nome, documento:t==='carico'? ($('mm-doc').value.trim()||null) : null, note:$('mm-note').value.trim()||null }));
+  showLoader('Registrazione…');
+  const { error } = await sb.from('magazzino_movimenti').insert(rows);
+  if(error){ hideLoader(); toast('Errore: '+error.message); return; }
+  await magCarica(); hideLoader();
+  toast(MAG_TIPI[t]+' registrato · '+righe.length+' articol'+(righe.length===1?'o':'i'));
+  if(magMov.ritorno==='rap'){ back(); rapMatCarica(); return; }
+  navStack=navStack.filter(x=>x!=='s-mag-mov');
+  if(righe.length===1 && navStack[navStack.length-1]==='s-mag-art'){ navStack.pop(); magArtApri(righe[0].a.id, {noPush:true}); return; }
+  back(); if($('s-mag').classList.contains('active')) magRender();
+}
+
+// ---------- movimenti (consumi per commessa / per tecnico) ----------
+async function magMovsApri(){
+  show('s-mag-movs'); $('movs-list').innerHTML=spinBox(); $('movs-sum').innerHTML='';
+  if(!magArt.length) await magCarica();
+  let q=sb.from('magazzino_movimenti').select('*').order('data',{ascending:false}).order('created_at',{ascending:false}).limit(1000);
+  const { data, error } = await q;
+  if(error){ $('movs-list').innerHTML=emptyBox('Errore di caricamento'); return; }
+  magMovsDati=data||[]; magMovsRender();
+}
+function magMovsFiltro(el){ document.querySelectorAll('#movs-filtri .chip').forEach(c=>c.classList.remove('on')); el.classList.add('on'); magMovsTipo=el.dataset.t; magMovsRender(); }
+function magMovsRender(){
+  const q=($('q-movs').value||'').trim().toLowerCase();
+  const byId=Object.fromEntries(magArt.map(a=>[a.id,a]));
+  const lista=magMovsDati.filter(m=>{
+    if(magMovsTipo && m.tipo!==magMovsTipo) return false;
+    if(!q) return true; const a=byId[m.articolo_id]||{};
+    return [m.commessa,m.cliente,m.tecnico_nome,m.documento,m.note,a.descrizione,a.codice].some(v=>(v||'').toLowerCase().includes(q));
+  });
+  // riepilogo: materiale uscito netto (prelievi − resi) per articolo, con valore per admin/ufficio
+  const net={}; lista.forEach(m=>{ if(m.tipo==='prelievo') net[m.articolo_id]=(net[m.articolo_id]||0)+Number(m.quantita); if(m.tipo==='reso') net[m.articolo_id]=(net[m.articolo_id]||0)-Number(m.quantita); });
+  const ids=Object.keys(net).filter(k=>net[k]>0);
+  let sum='';
+  if(q && ids.length){
+    const val=ids.reduce((s,k)=>s+net[k]*(Number((byId[k]||{}).prezzo)||0),0);
+    sum=`Materiale usato per «${esc($('q-movs').value.trim())}»: <b>${ids.length} articol${ids.length===1?'o':'i'}</b>${magUff()&&val>0? ' · valore <b>'+euro(val)+'</b>' : ''}<br>`+ids.slice(0,30).map(k=>`${esc(magNum(net[k]))} ${esc((byId[k]||{}).unita||'')} ${esc((byId[k]||{}).descrizione||'')}`).join(' · ');
+  } else sum=lista.length+' movimenti'+(magMovsDati.length>=1000?' (ultimi 1000)':'')+' · cerca una commessa o un tecnico per vedere il materiale usato';
+  $('movs-sum').innerHTML=sum;
+  $('movs-list').innerHTML = lista.length? lista.slice(0,300).map(m=>magMovItem(m,byId[m.articolo_id])).join('') : emptyBox('Nessun movimento');
+}
+
+// ---------- QR: scansione ----------
+let magScanStream=null, magScanCb=null, magScanRaf=null, magScanDet=null;
+async function magScan(cb){
+  magScanCb=cb; $('mag-scan-t').textContent='Inquadra il QR dell\'etichetta';
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ const v=prompt('Fotocamera non disponibile. Scrivi il codice dell\'articolo:'); if(v) cb(v); return; }
+  try{
+    if('BarcodeDetector' in window){ try{ const f=await BarcodeDetector.getSupportedFormats(); if(f.includes('qr_code')) magScanDet=new BarcodeDetector({formats:['qr_code']}); }catch(e){ magScanDet=null; } }
+    if(!magScanDet) await magCaricaScript('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js');
+    magScanStream=await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' }, audio:false });
+  }catch(e){ const v=prompt('Non riesco ad aprire la fotocamera. Scrivi il codice dell\'articolo:'); if(v) cb(v); return; }
+  const v=$('mag-scan-v'); v.srcObject=magScanStream; $('mag-scan').classList.add('on');
+  try{ await v.play(); }catch(e){}
+  const cnv=document.createElement('canvas'), ctx=cnv.getContext('2d',{ willReadFrequently:true });
+  let occupato=false;
+  const giro=async ()=>{
+    if(!magScanStream) return;
+    if(!occupato && v.readyState>=2 && v.videoWidth){
+      occupato=true;
+      try{
+        let testo=null;
+        if(magScanDet){ const r=await magScanDet.detect(v); if(r&&r[0]) testo=r[0].rawValue; }
+        else if(window.jsQR){ const w=Math.min(640,v.videoWidth), h=Math.round(v.videoHeight*w/v.videoWidth); cnv.width=w; cnv.height=h; ctx.drawImage(v,0,0,w,h); const img=ctx.getImageData(0,0,w,h); const r=jsQR(img.data,w,h,{ inversionAttempts:'dontInvert' }); if(r) testo=r.data; }
+        if(testo){ if(navigator.vibrate) navigator.vibrate(60); const f=magScanCb; magScanChiudi(); if(f) f(testo); return; }
+      }catch(e){}
+      occupato=false;
+    }
+    magScanRaf=requestAnimationFrame(giro);
+  };
+  giro();
+}
+function magScanChiudi(){
+  cancelAnimationFrame(magScanRaf); $('mag-scan').classList.remove('on');
+  if(magScanStream){ magScanStream.getTracks().forEach(t=>t.stop()); magScanStream=null; }
+  $('mag-scan-v').srcObject=null; magScanCb=null;
+}
+async function magScanApri(testo){
+  const cod=magCodDaTesto(testo); if(!magArt.length) await magCarica();
+  const a=magTrova(cod);
+  if(a) magArtApri(a.id);
+  else if(magUff() && confirm('Il codice «'+cod+'» non è in magazzino. Creare un nuovo articolo con questo codice?')){ magArtNuovo(); $('ma-cod').value=cod; }
+  else toast('Codice non trovato: '+cod);
+}
+
+// ---------- etichette QR (stampa) ----------
+async function magEtichette(){
+  const lista=magFiltrati(); if(!lista.length){ toast('Nessun articolo da stampare'); return; }
+  if(lista.length>60 && !confirm('Stampo '+lista.length+' etichette (quelle dell\'elenco filtrato). Confermi?')) return;
+  showLoader('Preparo le etichette…');
+  try{ await magCaricaScript('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'); }catch(e){ hideLoader(); toast('Libreria QR non raggiungibile'); return; }
+  const et=lista.map(a=>{ const qr=qrcode(0,'M'); qr.addData(magLink(a.codice)); qr.make();
+    return `<div class="e">${qr.createSvgTag({ cellSize:3, margin:0, scalable:true })}<div class="t"><div class="c">${esc(a.codice)}</div><div class="d">${esc(a.descrizione)}</div>${a.ubicazione?`<div class="u">${esc(a.ubicazione)}</div>`:''}</div></div>`; }).join('');
+  hideLoader();
+  const html=`<!doctype html><html lang="it"><head><meta charset="utf-8"><title>Etichette magazzino Florial</title><style>
+    @page{size:A4;margin:8mm}*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,Helvetica,sans-serif;color:#0b2326}
+    .bar{padding:10px;display:flex;gap:10px;align-items:center;font-size:14px}.bar button{padding:10px 18px;font-size:15px;font-weight:700;background:#00726d;color:#fff;border:none;border-radius:8px}
+    .g{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+    .e{border:1px dashed #a8ccc8;border-radius:2mm;padding:2.5mm;display:flex;gap:2.5mm;align-items:center;height:33mm;break-inside:avoid;overflow:hidden}
+    .e svg{width:27mm;height:27mm;flex-shrink:0}.t{min-width:0}.c{font-weight:700;font-size:11pt;color:#00726d}.d{font-size:8.5pt;line-height:1.25;margin-top:1mm;max-height:15mm;overflow:hidden}.u{font-size:8pt;color:#4a6669;margin-top:1mm}
+    @media print{.bar{display:none}}</style></head><body><div class="bar"><button onclick="print()">Stampa</button><span>${lista.length} etichette · Florial Impianti · inquadra il QR con l'app o con la fotocamera</span></div><div class="g">${et}</div></body></html>`;
+  const w=window.open('','_blank');
+  if(w){ w.document.open(); w.document.write(html); w.document.close(); }
+  else { const b=new Blob([html],{type:'text/html'}); const u=URL.createObjectURL(b); location.href=u; }
+}
+
+// ---------- import da Excel (Magazzino_Florial.xlsx o qualsiasi foglio con intestazioni) ----------
+function magNorm(s){ return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
+const MAG_COL={
+  codice:['codice','cod','codice articolo','cod articolo','codice interno','sku','qr'],
+  descrizione:['descrizione','articolo','descrizione articolo','materiale','prodotto','nome'],
+  categoria:['categoria','famiglia','gruppo','classe','tipologia'],
+  marca:['marca','produttore','brand'],
+  codice_fornitore:['codice fornitore','cod fornitore','cod forn','codice produttore','cod produttore','ean'],
+  unita:['um','u m','unita','unita di misura','unita misura'],
+  scorta_min:['scorta minima','scorta min','sottoscorta','minimo','soglia','punto riordino'],
+  ubicazione:['ubicazione','scaffale','posizione','collocazione','ripiano'],
+  prezzo:['prezzo','prezzo unitario','costo','costo unitario','prezzo netto','valore unitario'],
+  giacenza:['giacenza','quantita','qta','q ta','giacenza iniziale','esistenza','disponibile','pezzi']
+};
+function magMappa(intest){
+  const m={}; const h=intest.map(magNorm);
+  Object.entries(MAG_COL).forEach(([k,nomi])=>{ let i=h.findIndex(x=>nomi.includes(x)); if(i<0) i=h.findIndex(x=>x && nomi.some(n=>x.startsWith(n))); if(i>=0 && !Object.values(m).includes(i)) m[k]=i; });
+  return m;
+}
+async function magImporta(inp){
+  const f=inp.files&&inp.files[0]; inp.value=''; if(!f) return;
+  showLoader('Leggo il file…');
+  try{ await magCaricaScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'); }catch(e){ hideLoader(); toast('Libreria Excel non raggiungibile'); return; }
+  let wb; try{ wb=XLSX.read(await f.arrayBuffer(),{ type:'array' }); }catch(e){ hideLoader(); toast('File non leggibile'); return; }
+  // foglio: «MAGAZZINO» se c'è, altrimenti il primo che ha una colonna descrizione
+  const nomi=[...wb.SheetNames].sort((a,b)=>(magNorm(b)==='magazzino')-(magNorm(a)==='magazzino'));
+  let righe=null, mappa=null, foglio=null;
+  for(const n of nomi){
+    const rr=XLSX.utils.sheet_to_json(wb.Sheets[n],{ header:1, defval:'', raw:true });
+    for(let i=0;i<Math.min(rr.length,15);i++){ const mp=magMappa(rr[i]); if(mp.descrizione!=null){ righe=rr.slice(i+1); mappa=mp; foglio=n; break; } }
+    if(righe) break;
+  }
+  hideLoader();
+  if(!righe){ toast('Non trovo una colonna «Descrizione» nel file'); return; }
+  const val=(r,k)=> mappa[k]==null? '' : r[mappa[k]];
+  const numv=v=>{ if(v===''||v==null) return null; if(typeof v==='number') return v; const n=parseFloat(String(v).replace(/[€\s]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.')); return isNaN(n)? null : n; };
+  const dati=righe.map(r=>({ codice:String(val(r,'codice')||'').trim().toUpperCase(), descrizione:String(val(r,'descrizione')||'').trim(), categoria:String(val(r,'categoria')||'').trim()||null,
+    marca:String(val(r,'marca')||'').trim()||null, codice_fornitore:String(val(r,'codice_fornitore')||'').trim()||null, unita:String(val(r,'unita')||'').trim()||'pz',
+    scorta_min:numv(val(r,'scorta_min'))||0, ubicazione:String(val(r,'ubicazione')||'').trim()||null, prezzo:numv(val(r,'prezzo')), giacenza:numv(val(r,'giacenza')) }))
+    .filter(d=>d.descrizione && !/^totale/i.test(d.descrizione));
+  if(!dati.length){ toast('Nessun articolo nel file'); return; }
+  // tutti gli articoli (anche disattivati) per non duplicare i codici
+  const tutti=await sb.from('magazzino_articoli').select('id,codice,descrizione').limit(10000);
+  magArtTutti=tutti.data||[];
+  const perCod=Object.fromEntries(magArtTutti.map(a=>[(a.codice||'').toUpperCase(),a]));
+  const perDesc=Object.fromEntries(magArtTutti.map(a=>[magNorm(a.descrizione),a]));
+  // codici già presenti nel file: riservati, così quelli automatici non li doppiano
+  const riservati=new Set(dati.map(d=>d.codice).filter(Boolean));
+  const numMag=c=>{ const m=/^MAG-(\d+)$/i.exec(c||''); return m? +m[1] : 0; };
+  let prox=Math.max(0, ...magArtTutti.map(a=>numMag(a.codice)), ...[...riservati].map(numMag))+1;
+  const libero=()=>{ let c; do{ c='MAG-'+String(prox++).padStart(4,'0'); }while(perCod[c] || riservati.has(c)); return c; };
+  const nuovi=[], agg=[], visti=new Set();
+  dati.forEach(d=>{
+    const es=(d.codice && perCod[d.codice] && perCod[d.codice].id && perCod[d.codice]) || perDesc[magNorm(d.descrizione)];
+    if(es && !es.id) return;   // riga doppia nello stesso file
+    if(es && es.id){ if(visti.has(es.id)) return; visti.add(es.id); d.id=es.id; d.codice=es.codice; agg.push(d); return; }
+    if(!d.codice || perCod[d.codice]) d.codice=libero();
+    perCod[d.codice]=d; perDesc[magNorm(d.descrizione)]=d; nuovi.push(d);
+  });
+  const conGiac=nuovi.filter(d=>d.giacenza>0).length;
+  const colonne=Object.keys(mappa).map(k=>k.replace('_',' ')).join(', ');
+  if(!confirm(`Foglio «${foglio}»: ${dati.length} articoli.\n• ${nuovi.length} nuovi${conGiac? ' ('+conGiac+' con giacenza iniziale, caricata come «Inventario iniziale»)' : ''}\n• ${agg.length} già presenti: aggiorno descrizione, scaffale, scorta e prezzo (la giacenza non la tocco)\n\nColonne riconosciute: ${colonne}.\n\nProcedo?`)) return;
+  showLoader('Importazione…');
+  const pulisci=d=>{ const o={ codice:d.codice, descrizione:d.descrizione, categoria:d.categoria, marca:d.marca, codice_fornitore:d.codice_fornitore, unita:d.unita, scorta_min:d.scorta_min, ubicazione:d.ubicazione, attivo:true, updated_at:new Date().toISOString() }; if(d.prezzo!=null) o.prezzo=d.prezzo; return o; };
+  let errori=0;
+  for(let i=0;i<nuovi.length;i+=200){
+    const blocco=nuovi.slice(i,i+200);
+    const { data, error } = await sb.from('magazzino_articoli').insert(blocco.map(pulisci)).select('id,codice');
+    if(error){ errori+=blocco.length; continue; }
+    const idPer=Object.fromEntries((data||[]).map(a=>[a.codice,a.id]));
+    const mov=blocco.filter(d=>d.giacenza>0 && idPer[d.codice]).map(d=>({ articolo_id:idPer[d.codice], tipo:'carico', quantita:d.giacenza, tecnico_nome:modChi(), note:'Inventario iniziale (import Excel)' }));
+    if(mov.length){ const r=await sb.from('magazzino_movimenti').insert(mov); if(r.error) errori+=mov.length; }
+  }
+  for(const d of agg){ const r=await sb.from('magazzino_articoli').update(pulisci(d)).eq('id',d.id); if(r.error) errori++; }
+  magArtTutti=null;
+  await magCarica(); hideLoader(); magRender();
+  toast(errori? `Import finito con ${errori} errori` : `Importati ${nuovi.length} nuovi, aggiornati ${agg.length}`);
+}
+
+// ---------- materiale nel rapporto ----------
+function rapMatMostra(on){ const s=$('r-mat-sect'); if(s) s.style.display = (on && magOk)? '' : 'none'; }
+async function rapMatCarica(salvato){
+  if(!magOk){ rapMatMostra(false); return; }
+  rapMatMostra(true);
+  if(Array.isArray(salvato)) rapMat.salvato=salvato;
+  const el=$('r-mat'); el.innerHTML='<div class="rm-hint">Carico i prelievi…</div>';
+  const giorno=$('r-data').value||oggiISO();
+  const { data:sess } = await sb.auth.getSession(); const uid=sess&&sess.session&&sess.session.user.id;
+  let cand=[];
+  if(uid){
+    const r=await qs(sb.from('magazzino_movimenti').select('id,articolo_id,tipo,quantita,commessa,magazzino_articoli(codice,descrizione,unita)').eq('tecnico_id',uid).eq('data',giorno).in('tipo',['prelievo','reso']).is('rapporto_id',null).order('created_at'));
+    cand=(r.data||[]);
+  }
+  const prima=rapMat.candidati.reduce((o,c)=>{ o[c.id]=c.on; return o; },{});
+  rapMat.candidati=cand.map(m=>({ ...m, on: prima[m.id]!=null? prima[m.id] : !editRap }));
+  rapMatRender();
+}
+function rapMatRender(){
+  const el=$('r-mat'); if(!el) return;
+  const s=rapMat.salvato.map(x=>`<div class="rm-riga"><span class="q">${esc(magNum(x.quantita))} ${esc(x.unita||'')}</span><span class="d">${esc(x.descrizione)}<br><span class="rm-hint">${esc(x.codice||'')}</span></span></div>`).join('');
+  const c=rapMat.candidati.map((m,i)=>{ const a=m.magazzino_articoli||{}; const s=m.tipo==='reso'? '−' : '';
+    return `<label class="rm-riga"><input type="checkbox" ${m.on?'checked':''} onchange="rapMat.candidati[${i}].on=this.checked"><span class="q">${s}${esc(magNum(m.quantita))} ${esc(a.unita||'')}</span><span class="d">${esc(a.descrizione||'')}<br><span class="rm-hint">${m.tipo==='reso'?'Reso':'Prelevato'}${m.commessa?' per '+esc(m.commessa):''}</span></span></label>`; }).join('');
+  el.innerHTML = (s||c)? s + (c? `<div class="rm-hint" style="margin-top:6px;">Prelievi di ${esc(dataIt($('r-data').value)||'oggi')} non ancora in un rapporto: spunta quelli di questo intervento.</div>`+c : '')
+    : '<div class="rm-hint">Nessun materiale prelevato dal magazzino a tuo nome in questa data.</div>';
+}
+function rapMatPerSalvare(){
+  const agg={};
+  rapMat.salvato.forEach(x=>{ const k=x.codice||x.descrizione; agg[k]={ ...x, quantita:Number(x.quantita)||0 }; });
+  rapMat.candidati.filter(m=>m.on).forEach(m=>{ const a=m.magazzino_articoli||{}; const k=a.codice||a.descrizione; const q=(m.tipo==='reso'?-1:1)*Number(m.quantita);
+    if(!agg[k]) agg[k]={ codice:a.codice||null, descrizione:a.descrizione||'', unita:a.unita||'', quantita:0 }; agg[k].quantita+=q; });
+  return Object.values(agg).filter(x=>x.quantita>0).map(x=>({ ...x, quantita:Math.round(x.quantita*100)/100 }));
+}
+async function rapMatAggancia(rapId){
+  const ids=rapMat.candidati.filter(m=>m.on).map(m=>m.id); if(!ids.length || !rapId) return;
+  const { error } = await sb.from('magazzino_movimenti').update({ rapporto_id:String(rapId) }).in('id',ids);
+  if(error){ toast('Materiale non agganciato: '+error.message); return; }
+  rapMat.salvato=rapMatPerSalvare(); rapMat.candidati=rapMat.candidati.filter(m=>!m.on); rapMatRender();
+}
+function rapMatPreleva(){
+  const comm=$('r-ticket').value.trim() || $('r-rag').value.trim();
+  magMovNuovo('prelievo', null, { ritorno:'rap', commessa:comm });
+}
 </script>
 </body>
 </html>
